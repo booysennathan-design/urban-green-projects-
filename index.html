@@ -625,7 +625,7 @@
   <main>
     <section class="hero hero-video" id="home">
       <video class="hero-video-media" id="heroVideo" autoplay muted playsinline preload="metadata" aria-hidden="true">
-        <source src="./construction%20video.mp4" type="video/mp4">
+        
       </video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-content">
@@ -696,14 +696,7 @@
 
     <section class="section projects-section" id="projects"><div class="wrap">
       <div class="projects-intro"><div><h2>Our Past<br><em>Projects.</em></h2></div><p>Explore a selection of our project photographs. Each gallery follows the work from its starting condition through construction to the latest stage shown.</p></div>
-      <div class="project-gallery">
-        <article class="project-card" data-project-gallery data-project-name=""><div class="project-visual"><img class="project-slide is-active" src="./prjocet%201%20.jpeg" alt="Construction photograph" loading="lazy"><img class="project-slide" src="./project%201.1.jpeg" alt="Construction photograph" loading="lazy"><span class="project-stage">Project photographs</span></div><div class="project-info"><div><p>Explore the photographs and see the work in more detail.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous photograph">Previous</button><button class="project-control" type="button" data-next aria-label="Next photograph">Next</button><div class="project-dots"></div></div><button class="project-open" type="button" data-open-project>Explore this project </button></div></article>
-        <article class="project-card" data-project-gallery data-project-name=""><div class="project-visual"><img class="project-slide is-active" src="./project%202.1%20durng.jpeg" alt="Construction progress photograph" loading="lazy"><img class="project-slide" src="./project%202.2%20curent.jpeg" alt="Recent construction progress photograph" loading="lazy"><img class="project-slide" src="./project%202.3%20curent.jpeg" alt="Recent construction progress photograph" loading="lazy"><span class="project-stage">During / Current progress</span></div><div class="project-info"><div><p>Browse the available photographs showing the construction progress.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous photograph">Previous</button><button class="project-control" type="button" data-next aria-label="Next photograph">Next</button><div class="project-dots"></div></div><button class="project-open" type="button" data-open-project>Explore this project </button></div></article>
-        <article class="project-card" data-project-gallery data-project-name=""><div class="project-visual">
-          <img class="project-slide is-active" src="./prjoject%203.1%20before.jpeg" alt="Site before construction" loading="lazy"><img class="project-slide" src="./project%203.2%20before.jpeg" alt="Site before construction" loading="lazy"><img class="project-slide" src="./project%203.3%20before.jpeg" alt="Site before construction" loading="lazy"><img class="project-slide" src="./project%203.4%20before.jpeg" alt="Site before construction" loading="lazy"><img class="project-slide" src="./project%203.5%20beofre.jpeg" alt="Site before construction" loading="lazy"><img class="project-slide" src="./project%203.6%20during.jpeg" alt="Work during construction" loading="lazy"><img class="project-slide" src="./project%203.7%20during.jpeg" alt="Work during construction" loading="lazy"><img class="project-slide" src="./project%203.8%20during.jpeg" alt="Work during construction" loading="lazy"><img class="project-slide" src="./project%203.9%20during.jpeg" alt="Work during construction" loading="lazy"><img class="project-slide" src="./project%203.10%20end.jpeg" alt="Latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.11%20end.jpeg" alt="Latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.12%20end.jpeg" alt="Latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.13%20end.jpeg" alt="Latest construction stage" loading="lazy"><img class="project-slide" src="./project%203.14%20end.jpeg" alt="Latest construction stage" loading="lazy">
-          <span class="project-stage">Before / During / Latest stage</span></div><div class="project-info"><div><p>See the transformation from the original site condition through construction to the latest stage shown.</p></div><div class="project-controls"><button class="project-control" type="button" data-prev aria-label="Previous photograph">Previous</button><button class="project-control" type="button" data-next aria-label="Next photograph">Next</button><div class="project-dots"></div></div><button class="project-open" type="button" data-open-project>Explore this project </button></div></article>
-      </div><p class="project-hint">EACH PROJECT ROTATES INDEPENDENTLY · OPEN A PROJECT TO BROWSE EVERY PHOTO</p>
-    </div></section>
+      <div class="project-gallery" id="projectGallery" aria-live="polite"><p class="project-loading">Loading project photographs…</p></div></section>
     <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"><div class="project-modal-panel"><div class="project-modal-head"><h3 id="projectModalTitle">Project photographs</h3><button class="project-modal-close" type="button" aria-label="Close project gallery">×</button></div><div class="project-modal-image-wrap"><img class="project-modal-image" id="projectModalImage" alt=""></div><div class="project-modal-foot"><span id="projectModalCount" aria-live="polite"></span><div class="project-modal-actions"><button type="button" id="projectModalPrev" aria-label="Previous photo">Previous</button><button type="button" id="projectModalNext" aria-label="Next photo">Next</button></div></div></div></div>
     <section class="section process" id="process">
       <div class="wrap process-grid">
@@ -767,28 +760,66 @@
   </footer>
   <script>
 
+    const SUPABASE_URL='https://ysxmkdxewcfhmwnspopj.supabase.co';
+    const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6InlzeG1rZHhld2NmaG13bnNwb3BqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4ODM5MTksImV4cCI6MjExNDQ1OTkxOX0.Ig6vcK_RLLcbD5TVEdcBDCc-d82eOipis6CMbjExJV8';
+    const supabaseHeaders={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY};
     const projectModal=document.getElementById('projectModal'), projectModalImage=document.getElementById('projectModalImage'), projectModalTitle=document.getElementById('projectModalTitle'), projectModalCount=document.getElementById('projectModalCount');
     let modalSlides=[],modalIndex=0,lastProjectTrigger=null;
-    const stageFor=slide=>{const n=slide.getAttribute('src').toLowerCase();if(n.includes('before')||n.includes('beofre'))return 'Before construction';if(n.includes('during')||n.includes('durng'))return 'During construction';if(n.includes('end'))return 'Latest stage';if(n.includes('curent'))return 'Current progress';return 'Project photographs';};
-    function renderModal(){const slide=modalSlides[modalIndex];projectModalImage.src=slide.src;projectModalImage.alt=slide.alt;projectModalCount.textContent=stageFor(slide)+' · Photo '+(modalIndex+1)+' of '+modalSlides.length;}
+    const stageFor=slide=>{const n=(slide.dataset.filename||slide.getAttribute('src')||'').toLowerCase();if(n.includes('before')||n.includes('beofre'))return 'Before construction';if(n.includes('during')||n.includes('durng'))return 'During construction';if(n.includes('end'))return 'Latest stage';if(n.includes('curent')||n.includes('current'))return 'Current progress';return 'Project photographs';};
+    function renderModal(){const slide=modalSlides[modalIndex];if(!slide)return;projectModalImage.src=slide.src;projectModalImage.alt=slide.alt;projectModalCount.textContent=stageFor(slide)+' · Photo '+(modalIndex+1)+' of '+modalSlides.length;}
     function closeModal(){projectModal.classList.remove('is-open');document.body.style.overflow='';if(lastProjectTrigger)lastProjectTrigger.focus();}
-    function openProject(gallery,trigger){modalSlides=Array.from(gallery.querySelectorAll('.project-slide'));modalIndex=0;lastProjectTrigger=trigger;projectModalTitle.textContent='Photo gallery';renderModal();projectModal.classList.add('is-open');document.body.style.overflow='hidden';projectModal.querySelector('.project-modal-close').focus();}
-    document.querySelectorAll('[data-project-gallery]').forEach(gallery=>{
+    function openProject(gallery,trigger){modalSlides=Array.from(gallery.querySelectorAll('.project-slide'));if(!modalSlides.length)return;modalIndex=0;lastProjectTrigger=trigger;projectModalTitle.textContent=gallery.dataset.projectName||'Project photographs';renderModal();projectModal.classList.add('is-open');document.body.style.overflow='hidden';projectModal.querySelector('.project-modal-close').focus();}
+    function makeButton(label,attribute,aria){const b=document.createElement('button');b.type='button';b.className='project-control';b.setAttribute(attribute,'');b.setAttribute('aria-label',aria);b.textContent=label;return b;}
+    function setupGallery(gallery){
       const slides=Array.from(gallery.querySelectorAll('.project-slide')),stage=gallery.querySelector('.project-stage'),dots=gallery.querySelector('.project-dots');let active=0,timer;
       slides.forEach((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.className='project-dot'+(i===0?' is-active':'');dot.setAttribute('aria-label','Show photo '+(i+1));dot.addEventListener('click',()=>{show(i);restart();});dots.appendChild(dot);});
       const dotButtons=Array.from(dots.children);
-      function show(i){active=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('is-active',j===active));dotButtons.forEach((d,j)=>d.classList.toggle('is-active',j===active));stage.textContent=stageFor(slides[active]);}
-      function restart(){clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),1250);}
-      gallery.querySelector('[data-prev]').addEventListener('click',()=>{show(active-1);restart();});gallery.querySelector('[data-next]').addEventListener('click',()=>{show(active+1);restart();});gallery.querySelector('[data-open-project]').addEventListener('click',e=>{clearInterval(timer);openProject(gallery,e.currentTarget);});
+      function show(i){if(!slides.length)return;active=(i+slides.length)%slides.length;slides.forEach((item,j)=>item.classList.toggle('is-active',j===active));dotButtons.forEach((item,j)=>item.classList.toggle('is-active',j===active));stage.textContent=stageFor(slides[active]);}
+      function restart(){clearInterval(timer);if(slides.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),4000);}
+      gallery.querySelector('[data-prev]').addEventListener('click',()=>{show(active-1);restart();});
+      gallery.querySelector('[data-next]').addEventListener('click',()=>{show(active+1);restart();});
+      gallery.querySelector('[data-open-project]').addEventListener('click',e=>{clearInterval(timer);openProject(gallery,e.currentTarget);});
       gallery.addEventListener('mouseenter',()=>clearInterval(timer));gallery.addEventListener('mouseleave',restart);gallery.addEventListener('focusin',()=>clearInterval(timer));gallery.addEventListener('focusout',e=>{if(!gallery.contains(e.relatedTarget))restart();});show(0);restart();
-    });
+    }
+    function publicObjectUrl(bucket,path){return SUPABASE_URL+'/storage/v1/object/public/'+encodeURIComponent(bucket)+'/'+path.split('/').map(encodeURIComponent).join('/');}
+    async function listStorageFiles(bucket){
+      const response=await fetch(SUPABASE_URL+'/storage/v1/object/list/'+encodeURIComponent(bucket),{method:'POST',headers:{...supabaseHeaders,'Content-Type':'application/json'},body:JSON.stringify({prefix:'',limit:100,offset:0,sortBy:{column:'name',order:'asc'}})});
+      if(!response.ok)throw new Error('Could not list '+bucket+' ('+response.status+').');
+      return response.json();
+    }
+    function buildProjectCard(bucket,files,index){
+      const projectName='Project '+(index+1),card=document.createElement('article');card.className='project-card';card.dataset.projectGallery='';card.dataset.projectName=projectName;
+      const visual=document.createElement('div');visual.className='project-visual';
+      files.forEach((file,i)=>{const img=document.createElement('img');img.className='project-slide'+(i===0?' is-active':'');img.src=publicObjectUrl(bucket,file.name);img.alt=projectName+' — '+(file.name||'construction photograph');img.dataset.filename=file.name;img.loading=i===0?'eager':'lazy';visual.appendChild(img);});
+      const stage=document.createElement('span');stage.className='project-stage';stage.textContent=stageFor(files.length?{dataset:{filename:files[0].name}}:{});visual.appendChild(stage);
+      const info=document.createElement('div');info.className='project-info';
+      const description=document.createElement('div');const heading=document.createElement('h3');heading.textContent=projectName;const paragraph=document.createElement('p');paragraph.textContent='Browse '+files.length+' project photograph'+(files.length===1?'':'s')+' from this gallery.';description.append(heading,paragraph);
+      const controls=document.createElement('div');controls.className='project-controls';controls.append(makeButton('Previous','data-prev','Previous photograph'),makeButton('Next','data-next','Next photograph'));const dots=document.createElement('div');dots.className='project-dots';controls.appendChild(dots);
+      const open=document.createElement('button');open.type='button';open.className='project-open';open.dataset.openProject='';open.textContent='Explore this project';
+      info.append(description,controls,open);card.append(visual,info);return card;
+    }
+    async function loadSupabaseProjects(){
+      const gallery=document.getElementById('projectGallery');
+      const response=await fetch(SUPABASE_URL+'/rest/v1/website_projects?select=name&order=name.asc',{headers:supabaseHeaders});
+      if(!response.ok)throw new Error('Could not load project buckets ('+response.status+').');
+      const buckets=await response.json();
+      const projectBuckets=buckets.map(item=>item.name).filter(name=>/^urban-green-project-\d+$/.test(name)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+      const cards=[];
+      for(const bucket of projectBuckets){const files=await listStorageFiles(bucket);const images=files.filter(file=>file.name&&(/\.(jpe?g|png|webp|avif|gif)$/i.test(file.name)||String(file.metadata?.mimetype||'').startsWith('image/'))).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(images.length)cards.push(buildProjectCard(bucket,images,cards.length));}
+      gallery.replaceChildren();
+      if(!cards.length){const message=document.createElement('p');message.className='project-loading';message.textContent='No project photographs have been uploaded yet.';gallery.appendChild(message);return;}
+      cards.forEach(card=>{gallery.appendChild(card);setupGallery(card);});
+    }
     projectModal.querySelector('.project-modal-close').addEventListener('click',closeModal);
     document.getElementById('projectModalPrev').addEventListener('click',()=>{modalIndex=(modalIndex+modalSlides.length-1)%modalSlides.length;renderModal();});
     document.getElementById('projectModalNext').addEventListener('click',()=>{modalIndex=(modalIndex+1)%modalSlides.length;renderModal();});
     projectModal.addEventListener('click',e=>{if(e.target===projectModal)closeModal();});
     document.addEventListener('keydown',e=>{if(!projectModal.classList.contains('is-open'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft'){modalIndex=(modalIndex+modalSlides.length-1)%modalSlides.length;renderModal();}if(e.key==='ArrowRight'){modalIndex=(modalIndex+1)%modalSlides.length;renderModal();}});
-    const heroVideo = document.getElementById('heroVideo');
-    heroVideo.addEventListener('ended', () => heroVideo.pause());
+    const heroVideo=document.getElementById('heroVideo');
+    heroVideo.src=publicObjectUrl('urban-green-background','construction video.mp4');
+    heroVideo.load();
+    heroVideo.addEventListener('ended',()=>heroVideo.pause());
+    loadSupabaseProjects().catch(error=>{console.error('Urban Green Supabase gallery:',error);const gallery=document.getElementById('projectGallery');gallery.textContent='Project photographs could not be loaded right now. Please refresh the page.';});
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => {
