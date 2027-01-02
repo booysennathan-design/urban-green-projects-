@@ -800,12 +800,18 @@
     }
     async function loadSupabaseProjects(){
       const gallery=document.getElementById('projectGallery');
-      const response=await fetch(SUPABASE_URL+'/rest/v1/website_projects?select=name&order=name.asc',{headers:supabaseHeaders});
-      if(!response.ok)throw new Error('Could not load project buckets ('+response.status+').');
-      const buckets=await response.json();
-      const projectBuckets=buckets.map(item=>item.name).filter(name=>/^urban-green-project-\d+$/.test(name)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-      const cards=[];
-      for(const bucket of projectBuckets){const files=await listStorageFiles(bucket);const images=files.filter(file=>file.name&&(/\.(jpe?g|png|webp|avif|gif)$/i.test(file.name)||String(file.metadata?.mimetype||'').startsWith('image/'))).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(images.length)cards.push(buildProjectCard(bucket,images,cards.length));}
+      const response=await fetch(SUPABASE_URL+'/rest/v1/website_project_photos?select=bucket_id,name,metadata&order=bucket_id.asc&order=name.asc',{headers:supabaseHeaders,cache:'no-store'});
+      if(!response.ok)throw new Error('Could not load project photographs ('+response.status+'): '+(await response.text()).slice(0,300));
+      const files=await response.json();
+      const grouped=new Map();
+      files.forEach(file=>{
+        const isImage=file.name&&(/\.(jpe?g|png|webp|avif|gif)$/i.test(file.name)||String(file.metadata?.mimetype||'').startsWith('image/'));
+        if(!isImage||!/^urban-green-project-\d+$/.test(file.bucket_id))return;
+        if(!grouped.has(file.bucket_id))grouped.set(file.bucket_id,[]);
+        grouped.get(file.bucket_id).push(file);
+      });
+      const projectBuckets=Array.from(grouped.keys()).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+      const cards=projectBuckets.map((bucket,index)=>buildProjectCard(bucket,grouped.get(bucket).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})),index));
       gallery.replaceChildren();
       if(!cards.length){const message=document.createElement('p');message.className='project-loading';message.textContent='No project photographs have been uploaded yet.';gallery.appendChild(message);return;}
       cards.forEach(card=>{gallery.appendChild(card);setupGallery(card);});
