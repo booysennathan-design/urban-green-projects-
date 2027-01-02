@@ -761,8 +761,8 @@
   <script>
 
     const SUPABASE_URL='https://ysxmkdxewcfhmwnspopj.supabase.co';
-    const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6InlzeG1rZHhld2NmaG13bnNwb3BqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4ODM5MTksImV4cCI6MjExNDQ1OTkxOX0.Ig6vcK_RLLcbD5TVEdcBDCc-d82eOipis6CMbjExJV8';
-    const supabaseHeaders={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY};
+    const SUPABASE_ANON_KEY='sb_publishable_Cu0YYM6XEmpgbRlA401V9w_LuiJXw83';
+    const supabaseHeaders={apikey:SUPABASE_ANON_KEY};
     const projectModal=document.getElementById('projectModal'), projectModalImage=document.getElementById('projectModalImage'), projectModalTitle=document.getElementById('projectModalTitle'), projectModalCount=document.getElementById('projectModalCount');
     let modalSlides=[],modalIndex=0,lastProjectTrigger=null;
     const stageFor=slide=>{const n=(slide.dataset.filename||slide.getAttribute('src')||'').toLowerCase();if(n.includes('before')||n.includes('beofre'))return 'Before construction';if(n.includes('during')||n.includes('durng'))return 'During construction';if(n.includes('end'))return 'Latest stage';if(n.includes('curent')||n.includes('current'))return 'Current progress';return 'Project photographs';};
